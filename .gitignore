@@ -1,0 +1,13 @@
+*.exe
+*.o
+*.out
+*.tmp
+patch_*.cpp
+fix_*.cpp
+.bash_history
+.bash_profile
+.bashrc
+.profile
+resultat.txt
+resultat.txt.gz
+test_mpc.cpp
