@@ -35,7 +35,7 @@ bool fichier_existe(const std::string& nom) {
 }
 
 bool charger_depuis_zip(int n, Expression& out) {
-    std::string chemin_gz = "cache_gz/res_" + std::to_string(n) + ".txt.gz";
+    std::string chemin_gz = ([](int x){ char b[64]; snprintf(b, sizeof(b), "cache_gz/res_%03d.txt.gz", x); return std::string(b); })(n);
     if (!fichier_existe(chemin_gz)) return false;
 
     std::cout << "  [Cache Zip] Chargement de " << chemin_gz << "..." << std::endl;
@@ -494,7 +494,7 @@ void analyser_n(int n, double& taille_max, double& temps_max) {
         if (temp % d == 0) {
             int k = 0;
             while (temp % d == 0) { k++; temp /= d; }
-            if (!fichier_existe("cache_gz/res_" + std::to_string(d) + ".txt.gz")) {
+            if (!fichier_existe(([](int x){ char b[64]; snprintf(b, sizeof(b), "cache_gz/res_%03d.txt.gz", x); return std::string(b); })(d))) {
                 double t = estimer_temps_premier(d);
                 if (t > temps_max) temps_max = t;
             }
@@ -504,7 +504,7 @@ void analyser_n(int n, double& taille_max, double& temps_max) {
         }
     }
     if (temp > 1) {
-        if (!fichier_existe("cache_gz/res_" + std::to_string(temp) + ".txt.gz")) {
+        if (!fichier_existe(([](int x){ char b[64]; snprintf(b, sizeof(b), "cache_gz/res_%03d.txt.gz", x); return std::string(b); })(temp))) {
             double t = estimer_temps_premier(temp);
             if (t > temps_max) temps_max = t;
         }
